@@ -19,7 +19,7 @@ lastUpdated: 2026-09-28
 Copilot CLI のセッションで、次のプロンプトを送信します。
 
 ```plaintext
-Create a space exploration quiz with 10 questions, a progress bar, score counter, and colorful animated feedback (green for correct, red shake for wrong). Show a results screen with an emoji reaction at the end. Single index.html, no server or dependencies. Accessible, keyboard-navigable, and respects prefers-color-scheme.
+10 問の宇宙探査クイズを作成し、進行状況バー、スコア カウンター、カラフルなアニメーション フィードバック（正解は緑、不正解は赤く揺らす）を追加してください。最後に絵文字のリアクション付き結果画面を表示します。単一の index.html に実装し、サーバーや依存関係は使わないでください。アクセシビリティとキーボード操作に対応し、prefers-color-scheme を尊重してください。
 ```
 
 1. 提案された計画を読み、ファイルの変更を承認します。
@@ -30,7 +30,7 @@ Create a space exploration quiz with 10 questions, a progress bar, score counter
 範囲を限定したリクエストがどのように処理されるかを確認するため、改善を 1 つに絞って依頼します。
 
 ```plaintext
-The results screen feels flat. Give it a stronger sense of arrival: animate the score counting up and make the emoji reaction larger. Change nothing else.
+結果画面が平坦な印象です。スコアが増えていくアニメーションを追加し、絵文字のリアクションを大きくして、画面に達成感を持たせてください。それ以外は変更しないでください。
 ```
 
 1. ブラウザーでページを再読み込みし、最後まで回答します。

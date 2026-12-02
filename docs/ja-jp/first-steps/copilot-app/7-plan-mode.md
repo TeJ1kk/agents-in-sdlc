@@ -21,7 +21,7 @@ lastUpdated: 2026-10-05
 3. 次のプロンプトを送信し、ファイルを変更せずにエージェントに調査してもらいます。
 
    ```plaintext
-   Plan how to implement this issue. Investigate the existing quiz, list the files you would change, call out risks to accessibility and the single-file constraint, and stop before making any edits.
+   この issue の実装計画を立ててください。既存のクイズを調べ、変更するファイルを列挙し、アクセシビリティと単一ファイルという制約に関するリスクを指摘してから、編集を始める前に停止してください。
    ```
 
 4. 提案された計画を読み、不足があれば変更を依頼します。

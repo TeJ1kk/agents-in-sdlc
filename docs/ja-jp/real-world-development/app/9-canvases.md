@@ -50,7 +50,7 @@ Tailspin Toys には、データベースを確認するためのキャンバス
 5. 必要に応じてローカルデータベースを準備し、変更せずに既存のキャンバスを開くよう Copilot に依頼します。
 
     ```plaintext
-    Set up the local database if needed, then open the repository's Database Explorer canvas. Do not change any files.
+    必要に応じてローカル データベースをセットアップし、リポジトリの Database Explorer キャンバスを開いてください。ファイルは変更しないでください。
     ```
 
 6. Database Explorer で利用可能なテーブルを確認し、`games` を選択します。
@@ -74,9 +74,9 @@ Tailspin Toys には、データベースを確認するためのキャンバス
 1. 同じセッションで `/create-canvas` と入力し、作成するキャンバスについて説明します。
 
    ```plaintext
-   Create a Kanban triage canvas for this repo's open issues and save it under .github/extensions/. Highlight the three issues you'd prioritize and explain why, with the rest below. Include summaries and links.
+   このリポジトリの未解決 issue を整理するカンバン トリアージ Canvas を作成し、.github/extensions/ に保存してください。優先度の高い 3 件を理由とともに目立つようにし、残りの issue はその下に配置してください。要約とリンクも含めてください。
 
-   Give each card an "Add to current context" action that adds the issue details without starting work or changing the issue. Make it keyboard-accessible and open it so I can try it.
+   各カードに「現在のコンテキストに追加」アクションを設け、作業を開始したり issue を変更したりせずに、その詳細を追加できるようにしてください。キーボードで操作できるようにし、試せる状態で開いてください。
    ```
 
 Copilot は `.github/extensions` の下にキャンバス拡張機能を作成し、アプリの右側のパネルで共有領域を開きます。生成された拡張機能は単なる視覚的な成果物ではなく、実行可能なリポジトリコンテンツです。次に、そのファイルと動作を確認します。

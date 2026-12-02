@@ -41,7 +41,7 @@ Azure の資格情報にアクセスできるコードは、プロキシだけ�
 3. 同じ Copilot セッションで、次を入力します。
 
    ```plaintext
-   Add a local Azure Functions proxy in api for the static Astro site to call my deployed Backer Concierge during development. Use my existing local Azure sign-in, keep credentials and Foundry conversation identifiers out of the browser, return an opaque conversation handle, validate requests, sanitize errors, and add focused tests. Configure the Astro development server so /api requests reach the local Function. Don't create public deployment infrastructure.
+   開発中に静的 Astro サイトからデプロイ済みの Backer Concierge を呼び出せるよう、api にローカル Azure Functions プロキシを追加してください。既存のローカル Azure サインインを使い、資格情報と Foundry の会話 ID をブラウザーに渡さず、不透明な会話ハンドルを返してください。リクエストを検証し、エラーをサニタイズして、対象を絞ったテストを追加してください。/api リクエストがローカル Function に届くよう Astro 開発サーバーを構成してください。公開用のデプロイ基盤は作成しないでください。
    ```
 
 4. 生成されたプロキシと対象を絞ったテストを確認し、リクエストの検証、エラーからの機密情報の除去、不透明な会話ハンドル、サーバー側だけに資格情報を留める境界を点検します。Copilot に対象を絞ったテストの実行と、失敗した箇所の修正を依頼します。
@@ -49,7 +49,7 @@ Azure の資格情報にアクセスできるコードは、プロキシだけ�
 6. チャットに戻り、Copilot にローカルプロキシのテストを依頼します。
 
    ```plaintext
-   Test the local /api/concierge endpoint by asking "Which games are under $30?" Show me the sanitized response and confirm that no credentials or internal conversation identifiers are returned.
+   「$30 未満のゲームはどれですか？」と尋ねて、ローカルの /api/concierge エンドポイントをテストしてください。サニタイズ済みの応答を表示し、資格情報や内部の会話 ID が返されないことを確認してください。
    ```
 
 7. 応答を確認します。カタログに価格が含まれていないことを説明するはずです。Foundry のトークン、資格情報、内部の会話識別子、プロジェクトのエンドポイント、スタックトレースが含まれていないことを確認します。Function に接続できない場合や、応答に内部情報の漏洩や価格の捏造がある場合は、機密情報を除去した失敗の内容を Copilot に送り、修正してプロキシのテストを再実行してから先に進みます。
@@ -63,14 +63,14 @@ Azure の資格情報にアクセスできるコードは、プロキシだけ�
 8. Copilot にサイトへの統合を依頼します。
 
    ```plaintext
-   Add an accessible Backer Concierge chat widget to the Astro site. Connect it to /api/concierge, preserve the conversation using the returned opaque handle, follow the existing design guidance, support keyboard use, keep Foundry details out of the browser, and add end-to-end tests covering the chat flow, conversation continuity, accessibility, error handling, and grounding boundaries.
+   Astro サイトにアクセシブルな Backer Concierge チャット ウィジェットを追加してください。/api/concierge に接続し、返された不透明なハンドルを使って会話を継続します。既存のデザイン ガイダンスに従い、キーボード操作に対応し、Foundry の詳細をブラウザーに公開しないでください。チャットの流れ、会話の継続性、アクセシビリティ、エラー処理、根拠の境界を対象とするエンドツーエンド テストを追加してください。
    ```
 
 9. Copilot が提示したコマンドを使い、別のターミナルで Astro 開発サーバーを起動します。サイトとローカルの Function の両方を実行したままにします。
 10. Copilot にエンドツーエンドテストの実行を依頼します。
 
     ```plaintext
-    Run the end-to-end tests for the Backer Concierge widget in the Tailspin Toys site. Verify its core chat flow, conversation continuity, accessibility, error handling, grounding boundaries, and secure use of the local proxy. Report the results and include evidence for any failures.
+    Tailspin Toys サイトの Backer Concierge ウィジェットについて、エンドツーエンド テストを実行してください。基本的なチャットの流れ、会話の継続性、アクセシビリティ、エラー処理、根拠の境界、ローカル プロキシの安全な利用を検証してください。結果を報告し、失敗があれば根拠を示してください。
     ```
 
 11. レポートを確認し、キーボード操作や[ホステッド エージェントの受け入れチェック][agent-checks]の 2 ターンの会話など、報告された動作をブラウザーで検証します。ブラウザーのリクエストが Foundry に直接送られず、不透明なハンドルとともに `/api/concierge` を経由し、応答に資格情報や Foundry の内部識別子が公開されていないことを確認します。推奨や情報不足への回答がカタログの範囲内に収まっていることも確認してください。Copilot とともに失敗したテストに対処し、必要に応じて影響のあるローカルサービスを再起動して、テストを再実行します。

@@ -32,9 +32,9 @@ Tailspin Toys は、pull request (PR) を作成する前に、要件、コード
 2. 次のプロンプトを Copilot に送信し、新しいカスタムエージェントを作成します。
 
     ```plaintext
-    Create a custom agent named QA in .github/agents/qa.agent.md. It should check features against their issues and agreed requirements, follow the repository instructions, run the quality-checks skill, use Playwright MCP to verify behavior, and add tests when coverage is missing.
+    .github/agents/qa.agent.md に QA という名前のカスタム エージェントを作成してください。issue と合意済みの要件に照らして機能を確認し、リポジトリの instruction に従い、quality-checks skill を実行し、Playwright MCP を使って動作を検証するようにします。テスト カバレッジが不足している場合は、テストを追加してください。
 
-    Have it report each requirement as pass, fail, or blocked with supporting evidence. It must ask before changing implementation code, and it must not commit changes or open pull requests. Use the current model and available tools. Just create the profile for now so I can review it.
+    各要件について、根拠を添えて「合格」「不合格」「ブロック中」のいずれかを報告させてください。実装コードを変更する前に確認を求め、変更をコミットしたりプルリクエストを作成したりしてはいけません。現在のモデルと利用可能なツールを使ってください。まずはレビューできるよう、プロファイルの作成だけを行ってください。
     ```
 
 ## プロファイルを確認する
@@ -56,7 +56,7 @@ Tailspin Toys は、pull request (PR) を作成する前に、要件、コード
 3. 次のプロンプトを送信し、QA に機能のレビューを依頼します。
 
     ```plaintext
-    Review the filtering feature against the issue and the decisions in our plan. Is it ready for a PR?
+    絞り込み機能を issue と計画で決めた内容に照らしてレビューしてください。PR を作成できる状態ですか？
     ```
 
 4. QA が正しい Issue と計画上の決定事項を使用していることを確認します。求められた場合は、Issue の URL や不足しているコンテキストを提供してください。

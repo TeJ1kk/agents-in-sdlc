@@ -22,7 +22,7 @@ Space Quiz を公開して、Issue を管理し、分離された worktree を�
 次のプロンプトを送信します。
 
 ```plaintext
-Initialize this folder as a Git repository, create an initial commit, and create a new public GitHub repository named space-quiz in my account. Push the current branch and set it as the default branch. Refresh the project within this app so the GitHub project is linked.
+このフォルダーを Git リポジトリとして初期化し、最初のコミットを作成して、アカウントに space-quiz という名前の新しい公開 GitHub リポジトリを作成してください。現在のブランチを push して既定のブランチに設定します。このアプリ内でプロジェクトを更新し、GitHub プロジェクトにリンクしてください。
 ```
 
 エージェントの作業が完了したら、次を行います。

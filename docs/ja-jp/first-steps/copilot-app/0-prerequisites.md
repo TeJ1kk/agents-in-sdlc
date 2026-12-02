@@ -67,7 +67,7 @@ Space Quiz を構築する前に、必要なものが揃っていることを確
 チャットで次のプロンプトを送信します。
 
 ```plaintext
-How does the GitHub Copilot app use worktrees?
+GitHub Copilot app は worktree をどのように使いますか？
 ```
 
 ## まとめと次のステップ

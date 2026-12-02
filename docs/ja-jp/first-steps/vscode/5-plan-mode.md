@@ -21,7 +21,7 @@ Plan モードは、ファイルを変更せずにワークスペースを調査
 3. 次のプロンプトで次の機能を説明し、Copilot にワークスペースを調査してもらいます。
 
    ```plaintext
-   Plan how to add a review screen that shows every question with the answer I chose. Investigate the existing quiz, list the changes you would make, call out accessibility and single-file risks, and stop before editing.
+   選択した回答とともにすべての問題を表示するレビュー画面の追加計画を立ててください。既存のクイズを調べ、実施する変更を列挙し、アクセシビリティと単一ファイル構成に関するリスクを指摘してください。編集を始める前に停止してください。
    ```
 
 4. 計画を読み、変更を依頼してから、**Agent** に戻して実装します。

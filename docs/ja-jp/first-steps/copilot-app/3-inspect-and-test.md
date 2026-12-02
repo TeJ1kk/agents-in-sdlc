@@ -51,7 +51,7 @@ lastUpdated: 2026-10-12
 統合ブラウザーは実際のブラウザーなので、エージェントがクイズを操作して動作を検証できます。次のプロンプトを送信します。
 
 ```plaintext
-Run a browser-level smoke test for the quiz in the integrated browser. Check keyboard navigation, score updates, correct and incorrect feedback, and the results screen. Fix any failures, then report what passed.
+統合ブラウザーでクイズのブラウザーレベルのスモーク テストを実行してください。キーボード操作、スコアの更新、正解・不正解のフィードバック、結果画面を確認します。失敗があれば修正し、合格した項目を報告してください。
 ```
 
 1. エージェントが質問に回答していく様子を統合ブラウザーで確認します。

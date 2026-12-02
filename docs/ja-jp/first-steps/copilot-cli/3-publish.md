@@ -19,7 +19,7 @@ lastUpdated: 2026-09-28
 次のプロンプトを送信します。
 
 ```plaintext
-Initialize this folder as a Git repository, create an initial commit, and create a new public GitHub repository named space-quiz in my account. Push the current branch and set it as the default branch.
+このフォルダーを Git リポジトリとして初期化し、最初のコミットを作成して、アカウントに space-quiz という名前の新しい公開 GitHub リポジトリを作成してください。現在のブランチを push して既定のブランチに設定してください。
 ```
 
 エージェントが確認を求めるたびに、Git と GitHub の各操作を承認します。

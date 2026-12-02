@@ -10,7 +10,7 @@ lastUpdated: 2026-09-29
 
 对于这类任务，**智能体技能**最为合适。技能可帮助 Copilot 了解如何正确执行这些操作。
 
-在本课中，将：
+本课将：
 
 - 探索现有的 `quality-checks` 技能。
 - 自定义结果格式。
@@ -31,6 +31,8 @@ Tailspin Toys 使用 `quality-checks` 技能运行单元测试、lint 和类型�
 
 ## 探索技能
 
+让我们探索 Tailspin Toys 团队创建的 `quality-checks` 技能，它用于运行单元测试、lint 和类型检查。
+
 1. 如果尚未打开 **Files** 画布，请在审查面板中选择 **+**，再选择 **File**。
 2. 搜索 `.github/skills/quality-checks/SKILL.md`。
 3. 阅读顶部的 `name` 和 `description`。注意，说明可帮助 Copilot 判断何时调用技能。
@@ -43,9 +45,9 @@ Tailspin Toys 使用 `quality-checks` 技能运行单元测试、lint 和类型�
 1. 从模式下拉菜单选择 **Interactive**，确保 Copilot 处于该模式。
 2. 使用以下提示词调用该技能：
 
-  ```plaintext
-  Run the quality-checks skill for unit tests, lint, and type checks.
-  ```
+    ```plaintext
+    运行 quality-checks 技能，执行单元测试、lint 和类型检查。
+    ```
 
 3. 查看最后生成的报告。
 
@@ -57,24 +59,24 @@ Tailspin Toys 使用 `quality-checks` 技能运行单元测试、lint 和类型�
 2. 如果尚未打开，请打开 `.github/skills/quality-checks/SKILL.md`。
 3. 将以下章节添加到文件末尾：
 
-  ```markdown
-  ## Results output formatting
+    ```markdown
+    ## 结果输出格式
 
-  Upon completion, report each command that ran and whether it passed, failed, or was blocked. Include test counts, durations, errors, warnings, and other metrics only when the tool reports them. Identify the next action for any failure or blocker, and never describe a skipped or incomplete check as passed.
-  ```
+    完成后，报告每条实际运行的命令，以及它通过、失败还是受阻。仅在工具报告了测试数量、耗时、错误、警告和其他指标时，才包含这些内容。对于任何失败或阻碍，请指出下一步行动，绝不要将跳过或未完成的检查描述为已通过。
+    ```
 
 文件会自动保存。
 
-## 运行技能
+## 运行更新后的技能
 
 完成更改后，使用与之前完全相同的提示词查看效果。
 
 1. 从模式下拉菜单选择 **Interactive**，确保 Copilot 处于该模式。
 2. 使用以下提示词调用该技能：
 
-  ```plaintext
-  Run the quality-checks skill for unit tests, lint, and type checks.
-  ```
+    ```plaintext
+    运行 quality-checks 技能，执行单元测试、lint 和类型检查。
+    ```
 
 3. 查看最后生成的报告。
 
@@ -86,11 +88,11 @@ Tailspin Toys 使用 `quality-checks` 技能运行单元测试、lint 和类型�
 - 自定义了结果格式。
 - 运行技能并审查了输出。
 
-此更改将与筛选功能一起纳入功能 PR。接下来，你将允许 Copilot 通过 Playwright MCP 服务器直接与站点交互并[验证功能][next-lesson]。
+此更改将与筛选功能一起纳入功能 PR。接下来，你将通过 [Playwright MCP 服务器][next-lesson]允许 Copilot 直接与站点交互。
 
 ## 更多技能示例
 
-以下社区示例仅供参考，不是额外任务。采用前先检查其先决条件和行为：
+以下社区示例仅供参考，并非额外任务。采用前请检查它们的先决条件和行为：
 
 - [Agent Skills 规范][skill-spec]。
 - [贡献工作流：`make-repo-contribution`][contribution-example]。

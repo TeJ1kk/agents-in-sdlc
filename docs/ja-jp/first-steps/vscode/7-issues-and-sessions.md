@@ -19,7 +19,7 @@ GitHub MCP を有効にすると、Copilot はチャットから直接 Issue を
 次のプロンプトを送信します。
 
 ```plaintext
-Review the space quiz and suggest three focused feature ideas. Use the GitHub tools to create a separate issue for each with a clear title, user-focused description, and acceptance criteria. Do not implement them yet.
+宇宙クイズをレビューし、焦点の絞られた機能案を 3 つ提案してください。GitHub ツールを使って、各案について明確なタイトル、ユーザー視点の説明、受け入れ条件を含む issue を個別に作成してください。まだ実装しないでください。
 ```
 
 ## 1 つの Issue を実装する

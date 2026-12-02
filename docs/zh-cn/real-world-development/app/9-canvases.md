@@ -6,9 +6,9 @@ authors:
 lastUpdated: 2026-09-17
 ---
 
-此前，你通过聊天指挥智能体。但许多工作并不只存在于对话中，而是呈现在看板、文档或检查清单上。借助**画布**，你和智能体可以直接在应用内共享一个适合此类工作的界面。本课将先使用 Tailspin Toys 自带的画布，再为一直在处理的待办事项创建一个画布。
+此前，你通过聊天指挥智能体。但许多工作并不只存在于对话中，而是呈现在看板、文档或检查清单上。**画布**让你和智能体可以直接在 app 中共享一个适合此类工作的界面。本课将先使用 Tailspin Toys 自带的画布，再为一直在处理的待办事项创建一个画布。
 
-本课将介绍如何：
+本课将：
 
 - 了解画布是什么以及何时使用画布。
 - 使用现有的 Database Explorer 画布检查项目数据。
@@ -21,9 +21,9 @@ Tailspin Toys 已包含用于探索数据库的画布。使用它了解画布如
 
 ## 什么是画布？
 
-[画布][canvas-docs]是用于工作工件的共享交互式界面，例如计划、分类看板、发布检查清单、仪表板或文档。聊天非常适合描述意图和分析模糊问题，但大多数工作发生在具体的*界面*上。画布让你可以直接在该界面上与智能体协作。
+[画布][canvas-docs]是用于工作工件的共享交互式界面，例如计划、分类看板、发布检查清单、仪表板或文档。聊天非常适合描述意图和分析模糊问题，但大多数工作发生在具体的*工作界面*上。画布让你可以直接在该界面上与智能体协作。
 
-画布支持**双向交互**：智能体可以在工作过程中更新画布，你也可以自行编辑同一个界面。创建画布时，智能体会根据提示词和工作流进行构建；之后，可以要求它添加、删除或修改功能。画布创建后会在应用右侧面板中打开。
+画布支持**双向交互**：智能体可以在工作过程中更新画布，你也可以自行编辑同一个界面。创建画布时，智能体会根据提示词和工作流进行构建；之后，可以要求它添加、删除或修改功能。画布创建后会在 app 右侧面板中打开。
 
 常见示例包括：
 
@@ -49,19 +49,19 @@ Tailspin Toys 已包含用于探索数据库的画布。使用它了解画布如
 4. 基于更新后的 `main` 在 **new working tree** 中创建会话，再选择 **Interactive** 模式。
 5. 要求 Copilot 根据需要准备本地数据库，并打开现有画布且不做更改：
 
-   ```plaintext
-   Set up the local database if needed, then open the repository's Database Explorer canvas. Do not change any files.
-   ```
+    ```plaintext
+    如果需要，请设置本地数据库，然后打开存储库的 Database Explorer 画布。不要更改任何文件。
+    ```
 
 6. 在 Database Explorer 中浏览可用表，并选择 `games`。
 7. 运行只读查询，显示五款评分较高的游戏：
 
-   ```sql
-   SELECT title, star_rating
-   FROM games
-   ORDER BY star_rating DESC
-   LIMIT 5;
-   ```
+    ```sql
+    SELECT title, star_rating
+    FROM games
+    ORDER BY star_rating DESC
+    LIMIT 5;
+    ```
 
 8. 确认结果包含不超过五款游戏，并按评分降序排列。
 9. 打开 **Files**，检查 `.github/extensions/database-explorer/extension.mjs`。注意画布如何随项目存储，并将查询限制为只读的 `SELECT` 和 `WITH` 语句。
@@ -73,13 +73,13 @@ Tailspin Toys 已包含用于探索数据库的画布。使用它了解画布如
 
 1. 在同一会话中输入 `/create-canvas`，再描述要创建的画布：
 
-   ```plaintext
-   Create a Kanban triage canvas for this repo's open issues and save it under .github/extensions/. Highlight the three issues you'd prioritize and explain why, with the rest below. Include summaries and links.
+    ```plaintext
+    为此存储库的未关闭议题创建一个 Kanban 分类画布，并保存在 .github/extensions/ 下。突出显示你认为优先级最高的三个议题并说明原因，其余议题放在下方。添加摘要和链接。
 
-   Give each card an "Add to current context" action that adds the issue details without starting work or changing the issue. Make it keyboard-accessible and open it so I can try it.
-   ```
+    为每张卡片添加“添加到当前上下文”操作，将议题详情添加到上下文，但不要开始处理或更改议题。确保可通过键盘访问，并打开画布让我试用。
+    ```
 
-Copilot 会在 `.github/extensions` 下创建画布扩展，并在应用右侧面板中打开共享界面。生成的扩展是可执行的存储库内容，而不只是可视工件，因此接下来需要检查其文件和行为。
+Copilot 会在 `.github/extensions` 下创建画布扩展，并在 app 右侧面板中打开共享界面。生成的扩展是可执行的存储库内容，而不只是可视工件，因此接下来需要检查其文件和行为。
 
 ## 检查并操作画布
 
@@ -99,7 +99,7 @@ Copilot 会在 `.github/extensions` 下创建画布扩展，并在应用右侧�
 你创建并复用了一个可与智能体协作的共享界面。本课中，你：
 
 - 了解了画布是什么以及何时使用画布。
-- 使用现有的 Database Explorer 画布检查了项目数据。
+- 使用现有的 Database Explorer 画布检查项目数据。
 - 创建了用于对待办事项进行分类的共享看板画布。
 - 检查并操作了新画布，而未实现其他功能。
 

@@ -53,7 +53,7 @@ Issue と計画時の決定事項は、すでにコンテキストに含まれ�
 1. 次のプロンプトを使い、新しい機能を検証するよう Copilot に依頼します。
 
     ```plaintext
-    Start the app and use Playwright MCP to check filtering against the issue and our plan. Tell me what works and what doesn't, without making changes. Stop the server you started when you're done.
+    アプリを起動し、Playwright MCP を使って issue と計画に照らしながら絞り込み機能を確認してください。変更は加えず、動作する点としない点を報告してください。完了したら、自分で起動したサーバーを停止してください。
     ```
 
   > [!NOTE]

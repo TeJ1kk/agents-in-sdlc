@@ -46,7 +46,7 @@ Tailspin Toys チームが単体テスト、lint、型チェックの実行用�
 2. 次のプロンプトを使ってスキルを呼び出します。
 
     ```plaintext
-    Run the quality-checks skill for unit tests, lint, and type checks.
+    quality-checks スキルを実行し、ユニット テスト、lint、型チェックを行ってください。
     ```
 
 3. 最後に表示されるレポートを確認します。
@@ -60,9 +60,9 @@ Tailspin Toys チームが単体テスト、lint、型チェックの実行用�
 3. ファイルの末尾に次のセクションを追加します。
 
     ```markdown
-    ## Results output formatting
+    ## 結果の出力形式
 
-    Upon completion, report each command that ran and whether it passed, failed, or was blocked. Include test counts, durations, errors, warnings, and other metrics only when the tool reports them. Identify the next action for any failure or blocker, and never describe a skipped or incomplete check as passed.
+    完了したら、実行した各コマンドと、その結果が合格、不合格、ブロック中のいずれかを報告します。テスト件数、所要時間、エラー、警告、その他の指標は、ツールが報告した場合に限り含めます。失敗やブロックがある場合は次に行う対応を示し、スキップまたは未完了のチェックを合格と表現してはいけません。
     ```
 
 ファイルは自動的に保存されます。
@@ -75,7 +75,7 @@ Tailspin Toys チームが単体テスト、lint、型チェックの実行用�
 2. 次のプロンプトを使ってスキルを呼び出します。
 
     ```plaintext
-    Run the quality-checks skill for unit tests, lint, and type checks.
+    quality-checks スキルを実行し、ユニット テスト、lint、型チェックを行ってください。
     ```
 
 3. 最後に表示されるレポートを確認します。

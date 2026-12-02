@@ -8,36 +8,36 @@ lastUpdated: 2026-07-09
 
 使用生成式 AI 时，上下文至关重要。如果任务需要以特定方式完成，就应向 Copilot 提供相应指导。[指令文件][instruction-files]不仅说明需要什么代码，还说明代码应如何组织。现在筛选功能已构建完成，你将探索 Copilot 使用的指令、添加文档标准，并将其应用于代码。
 
-本课将介绍如何：
+本课将：
 
-- 探索存储库指令和路径范围指令文件如何传递给智能体。
+- 探索存储库指令和按路径应用的指令文件如何传递给智能体。
 - 更新指令文件以确保遵循编码标准。
 - 查看指令文件对代码的影响。
 
 ## 场景
 
-与所有优秀的开发团队一样，Tailspin Toys 针对开发实践制定了一组准则和要求，其中包括：
+与所有优秀的开发团队一样，Tailspin Toys 针对开发实践制定了一组准则和要求，包括：
 
 - 注释应说明意图和不明显的决策，而不是复述代码。
 - `db/` 和 `src/lib/` 中导出的函数应使用 TSDoc/JSDoc 记录用途、参数和返回值；如果存在可注入的 `db` 参数，也应记录。
 - 可复用的 Astro 组件应记录其 `Props` 契约，并在相关代码变化时同步更新注释。
 - 应保留现有格式和 lint 指导。
 
-通过指令文件，可以确保 Copilot 获得正确的信息，按照这些实践完成任务。
+通过指令文件，可以确保 Copilot 获得正确的信息，并按照这些实践完成任务。
 
 ## 指令文件
 
-自定义指令可向 Copilot 提供上下文和偏好，使其更好地理解编码风格与要求。这项强大功能可引导 Copilot 提供更相关的建议和代码片段。你可以指定首选编码约定、库，甚至希望代码中包含的注释类型。可以为整个存储库创建指令，也可以针对特定文件类型提供任务级上下文。
+自定义指令可向 Copilot 提供上下文和偏好，使其更好地理解编码风格与要求。你可以指定编码约定、库，甚至希望代码中包含的注释类型。可以为整个存储库创建指令，也可以针对特定文件类型创建指令。
 
 指令文件分为两类：
 
-- `.github/copilot-instructions.md`：每次针对存储库的请求都会发送给 Copilot 的单个指令文件。此文件应包含项目级信息，即与大多数发送给 Copilot 的聊天或 CLI 请求相关的上下文，例如所用技术栈、正在构建的内容概述、最佳实践和其他全局指导。
-- `.github/instructions/*.instructions.md`：可针对特定任务或文件类型创建。可以用它们为特定语言（如 TypeScript 或 Astro）提供准则，也可以为创建 UI 组件或一组新单元测试等任务提供指导。
+- `.github/copilot-instructions.md`：每次针对存储库的请求都会发送给 Copilot 的单个指令文件。它应包含项目级信息，例如所用技术栈、项目概述、最佳实践和其他全局指导。
+- `.github/instructions/*.instructions.md`：可针对特定任务或文件类型创建。可以用它们为 TypeScript 或 Astro 等语言提供准则，也可以为创建 UI 组件或一组新单元测试等任务提供指导。
 
 > [!NOTE]
-> 其他指令格式及支持情况因操作环境而异。依赖某种格式前，请查阅[自定义指令支持参考][custom-instructions-support]。
+> 其他指令格式及支持情况因工作环境而异。依赖某种格式前，请查阅[自定义指令支持参考][custom-instructions-support]。
 
-## 探索此项目中的自定义指令文件
+## 探索本项目中的自定义指令文件
 
 初始项目已包含一组指令文件。进行更改前，先探索现有内容并了解其影响。
 
@@ -64,18 +64,19 @@ lastUpdated: 2026-07-09
 > 指令文件对 Copilot 生成的代码影响很大，因此应确保它们能清晰地引导 Copilot。可以先让 Copilot 创建初稿，再自行审查更新是否符合要求。[Awesome Copilot 上的指令文件集合][awesome-copilot]也可作为很好的起点。
 
 1. 在同一个 Files 画布中，转到 `.github/copilot-instructions.md`。
-2. 找到文件中部附近的 **Code formatting requirements** 标题。
-3. 在该标题下方添加以下最后一个列表项：
+2. 选择文件工具栏中的代码按钮（`<>` 图标），切换到可编辑的源代码视图。
+3. 找到 **Code formatting requirements** 标题，它大约位于文件中部。
+4. 在该标题下方添加以下最后一个列表项：
 
    ```plaintext
-   All new TypeScript should contain TSDocs comments for documentation purposes.
+   所有新编写的 TypeScript 都应包含用于文档说明的 TSDoc 注释。
    ```
 
-文件会自动保存并可供使用。
+文件会自动保存并可供使用！
 
-## 使用更新后的指南
+## 使用更新后的指导
 
-指令文件更新完成后，让 Copilot 审查更新并进行必要修改，以观察它对生成代码的影响。
+指令文件更新完成后，让 Copilot 审查更改并进行必要的代码更新，以观察它对生成代码的影响。
 
 > [!NOTE]
 > 由于刚刚修改了指令文件，我们会明确要求 Copilot 使用它。创建代码时，如果指令文件已经存在，Copilot 会自动使用，无需额外说明。
@@ -83,7 +84,7 @@ lastUpdated: 2026-07-09
 1. 提示 Copilot 使用指令文件更新代码，使其符合新增要求：
 
    ```plaintext
-   We just updated our instructions and code guidance. Can you please update the code you generated to match that guidance?
+   我们刚刚更新了指令和代码指导。请根据这些指导更新你生成的代码。
    ```
 
 2. 选择右上角的 **Changes**，打开代码更改。
@@ -96,18 +97,18 @@ lastUpdated: 2026-07-09
 
 你探索了应用如何从指令文件获取上下文，并将新标准应用于功能。具体而言，你：
 
-- 探索了存储库中的 `copilot-instructions.md` 和路径范围 `*.instructions.md` 文件。
+- 探索了存储库中的 `copilot-instructions.md` 和按路径应用的 `*.instructions.md` 文件。
 - 更新了指令文件以确保遵循编码标准。
 - 查看了指令文件对生成代码的影响。
 
-接下来，你将[自定义并运行可复用的 quality-checks 技能][next-lesson]，确保始终如一地运行 lint 和测试。
+接下来，[自定义并运行可复用的 quality-checks 技能][next-lesson]，确保始终如一地运行 lint 和测试。
 
 ## 资源
 
 - [用于自定义 GitHub Copilot 的指令文件][instruction-files]
 - [自定义 GitHub Copilot app][customize-app]
 - [创建自定义指令的最佳实践][instructions-best-practices]
-- [Awesome Copilot：指令文件和其他资源集合][awesome-copilot]
+- [Awesome Copilot — 指令文件和其他资源集合][awesome-copilot]
 
 [next-lesson]: ../5-agent-skills/
 [instruction-files]: https://docs.github.com/copilot/customizing-copilot/about-customizing-github-copilot-chat-responses

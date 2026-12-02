@@ -57,7 +57,7 @@ lastUpdated: 2026-09-16
 2. 新しいチャットで **AIAgentExpert** に切り替わっていることを確認します。生成されたプロンプトを次のカスタマイズ済みプロンプトに置き換え、送信します。
 
    ```text
-   /foundrytk-quick-start Create a backer concierge AI agent called 'Backer Concierge'. The agent should use the model I deployed to answer catalog questions and recommend games grounded strictly in db/catalog.json. Review the acceptance criteria in the issue titled 'Add a Backer Concierge assistant for catalog questions' and ensure the agent meets them. Generate the code into agent/backer-concierge in the current workspace and ask me if anything is unclear.
+   /foundrytk-quick-start 'Backer Concierge' という名前のバック コンシェルジュ AI エージェントを作成してください。デプロイ済みのモデルを使ってカタログに関する質問に答え、db/catalog.json の内容だけを根拠にゲームを推薦します。'Add a Backer Concierge assistant for catalog questions' というタイトルの issue に記載された受け入れ条件を確認し、エージェントが満たすようにしてください。現在のワークスペースの agent/backer-concierge にコードを生成し、不明点があれば質問してください。
    ```
 
 3. `agent/backer-concierge` に生成されたコードをレビューします。デプロイ可能なエージェントにカタログが含まれ、対象を絞ったテストに合格し、資格情報やローカル環境ファイルがコミットされないことを確認します。
@@ -74,7 +74,7 @@ lastUpdated: 2026-09-16
 1. エージェント作成用の Copilot Chat で **Go production** を選択し、既定のプロンプトを次の内容に置き換えて送信します。
 
    ```text
-   /foundrytk-quick-start Review this agent for deployment readiness, run its tests, then deploy it to my existing tailspin-toys Foundry project. Show me the deployment status and test the deployed agent.
+   /foundrytk-quick-start このエージェントのデプロイ準備状況を確認し、テストを実行してから、既存の tailspin-toys Foundry プロジェクトにデプロイしてください。デプロイ状態を表示し、デプロイ済みのエージェントをテストしてください。
    ```
 
    ![AIAgentExpert エージェントのハンドオフの選択肢を示すスクリーンショット。](../../../../_images/vscode-go-production-handoff.png)

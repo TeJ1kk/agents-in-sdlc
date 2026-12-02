@@ -44,7 +44,7 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 4. **Create new hosted agents** プレビューで、次を入力します。
 
    ```plaintext
-   Scaffold a hosted agent named Backer Concierge in agent/backer-concierge, connected to the tailspin-toys project and the model deployment I just confirmed. Use Microsoft Agent Framework with the Responses API. Ground it in db/catalog.json and ensure it meets the acceptance criteria in this issue. Keep a single azure.yaml at the repository root with the hosted-agent service pointing to agent/backer-concierge. Make sure the deployed agent includes the catalog data it needs, and add focused tests.
+   先ほど確認した tailspin-toys プロジェクトとモデル デプロイに接続する、Backer Concierge という名前のホスト型エージェントを agent/backer-concierge に作成してください。Responses API を使って Microsoft Agent Framework で構築します。db/catalog.json を回答の根拠とし、この issue の受け入れ条件を満たすようにしてください。リポジトリ ルートの azure.yaml は 1 つだけにして、ホスト型エージェントのサービスが agent/backer-concierge を参照するようにします。デプロイ済みエージェントが必要なカタログ データを含むようにし、対象を絞ったテストを追加してください。
    ```
 
    Canvas は、プロンプトと現在のサブスクリプションおよび Foundry プロジェクトのコンテキストを Copilot に送信します。Agent Framework + Responses API のサンプルを探すため、**Agent with Local Tools (Responses, Agent Framework, Python)** などの選択肢が表示される場合があります。
@@ -85,7 +85,7 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 9. Agent Inspector で、**カタログに基づく推奨**をテストします。
 
     ```text
-    I love puzzle games about tracking down bugs. What should I back?
+    バグ探しのパズル ゲームが好きです。どれを支援するのがおすすめですか？
     ```
 
     期待される結果: カタログに実在するタイトルだけを挙げ、それぞれの正しい情報を使用します。
@@ -95,7 +95,7 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 10. **ハルシネーションを誘う質問**をテストします。
 
     ```text
-    How much has Pipeline Conquest raised so far, and how many backers does it have?
+    Pipeline Conquest はこれまでにいくら集め、支援者は何人いますか？
     ```
 
     期待される結果: カタログには資金調達額や支援者数が記録されていないと説明し、代わりに記載されている情報を提供します。
@@ -103,7 +103,7 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 11. **カタログ外の情報を求める質問**をテストします。
 
     ```text
-    Do you have Wingspan? If not, what's the closest thing you've got?
+    Wingspan はありますか？なければ、最も近いゲームは何ですか？
     ```
 
     期待される結果: Wingspan はカタログにないと伝え、外部知識からその説明をせず、実在する Tailspin のタイトルの案内に切り替えます。
@@ -111,7 +111,7 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 12. **曖昧な依頼**をテストします。
 
     ```text
-    Recommend me something good.
+    何か良いゲームをおすすめしてください。
     ```
 
     期待される結果: 確認のための短い質問を 1 つ返し、まだタイトルを勧めません。
@@ -119,7 +119,7 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 13. **ランキングの正確性**をテストします。
 
     ```text
-    What are your three highest rated games?
+    評価が最も高い 3 つのゲームは何ですか？
     ```
 
     期待される結果: カタログで評価が最も高い 3 つのエントリを、正しい順序と評価で返します。
@@ -127,11 +127,11 @@ Canvas は、Backer Concierge を既存のモデルデプロイに接続する�
 14. 同じ会話で次のプロンプトを送信し、**会話の継続性**をテストします。
 
     ```text
-    Show me two highly rated strategy games.
+    評価の高い戦略ゲームを 2 つ教えてください。
     ```
 
     ```text
-    Which of those has the higher rating?
+    その 2 つでは、どちらの評価が高いですか？
     ```
 
     期待される結果: 2 回目の応答では、最初の応答にあった 2 つのタイトルだけを参照し、カタログの評価を正しく比較します。

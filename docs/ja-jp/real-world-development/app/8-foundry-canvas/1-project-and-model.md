@@ -46,7 +46,7 @@ Tailspin Toys の支援者は、カテゴリやパブリッシャーでゲーム
 8. この Issue にリンクされた worktree セッションで、プロンプトボックスの既定の `/fix-issue` プロンプトを次に置き換えます。
 
    ```plaintext
-   Install the project dependencies, seed the database, then run the existing db:export script. Show me the command output and summarize the shape and grounding limits of db/catalog.json.
+   プロジェクトの依存関係をインストールし、データベースに初期データを投入してから、既存の db:export スクリプトを実行してください。コマンド出力を表示し、db/catalog.json の構造と、回答の根拠として使える情報の範囲を要約してください。
    ```
 
 9. コマンド出力を確認します。Copilot は次に相当するコマンドを実行するはずです。
@@ -92,7 +92,7 @@ Tailspin Toys の支援者は、カテゴリやパブリッシャーでゲーム
 13. 同じ Issue セッションで、次を入力します。
 
     ```plaintext
-    Use the Microsoft Foundry skill to create a resource group named rg-tailspin-toys and a Foundry project named tailspin-toys.
+    Microsoft Foundry skill を使い、rg-tailspin-toys という名前のリソース グループと、tailspin-toys という名前の Foundry プロジェクトを作成してください。
     ```
 
     ![Foundry プロジェクトの作成](../../../../_images/app-8-foundry-project-created.png)
@@ -100,7 +100,7 @@ Tailspin Toys の支援者は、カテゴリやパブリッシャーでゲーム
 14. Copilot にモデルの推奨を依頼します。Issue からセッションを開始したため、Issue の受け入れ条件はすでにコンテキストに含まれています。
 
     ```plaintext
-    Use the Microsoft Foundry skill to recommend two or three current chat models in the tailspin-toys project that meet this issue's acceptance criteria. Explain the tradeoffs and wait for me to choose.
+    Microsoft Foundry skill を使って、tailspin-toys プロジェクトで利用できる現行のチャット モデルから、この issue の受け入れ条件に合うものを 2～3 個推薦してください。トレードオフを説明し、私が選ぶまで待ってください。
     ```
 
 15. Copilot が `microsoft-foundry` スキルを読み込んだことを確認し、トレードオフを踏まえて利用可能なモデルを選びます。Microsoft Foundry のホステッド エージェントのクイックスタートでは、現在 `gpt-5.4-mini` を使用していますが、利用可否とクォータはリージョンによって異なります。
@@ -110,7 +110,7 @@ Tailspin Toys の支援者は、カテゴリやパブリッシャーでゲーム
 16. 選んだモデルのデプロイを Copilot に依頼し、承認前に対象プロジェクトとコストを確認します。
 
     ```plaintext
-    Deploy the model I selected to the tailspin-toys Foundry project, using the model name as the deployment name.
+    選択したモデルを tailspin-toys Foundry プロジェクトにデプロイし、モデル名をデプロイ名にしてください。
     ```
 
 > [!TIP]

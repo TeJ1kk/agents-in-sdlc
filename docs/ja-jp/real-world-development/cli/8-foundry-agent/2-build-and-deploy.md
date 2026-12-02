@@ -35,11 +35,11 @@ Microsoft Foundry Skill に、既存の Tailspin Toys リポジトリ内でホ�
 1. Copilot CLI に次のプロンプトを入力します。
 
     ```text
-    Use the Microsoft Foundry Skill to scaffold a hosted Backer Concierge in this existing repository using the project and model deployment we selected. Start from the Python 3.13 Basic hosted-agent sample, use Microsoft Agent Framework with the Responses API and code deployment, and keep the agent in agent/backer-concierge. Keep one azure.yaml at the repository root with a service using host: azure.ai.agent.
+    Microsoft Foundry Skill を使って、選択済みのプロジェクトとモデル デプロイを利用し、この既存のリポジトリにホスト型 Backer Concierge のひな形を作成してください。Python 3.13 の Basic ホスト型エージェント サンプルを基にし、Responses API とコード デプロイで Microsoft Agent Framework を使います。エージェントは agent/backer-concierge に配置し、リポジトリ ルートの azure.yaml は 1 つだけにして、host: azure.ai.agent を使うサービスを定義してください。
 
-    Ground every answer in db/catalog.json. Never invent games, publishers, ratings, funding totals, backer counts, pledge tiers, prices, player counts, play times, or release dates. Ask one short clarifying question when a request is vague and preserve conversation context. Ensure the catalog is copied into the deployable service during preparation so the deployed agent never depends on a file outside its service directory. Add focused tests for catalog loading and grounding behavior.
+    すべての回答の根拠を db/catalog.json に限定してください。ゲーム、パブリッシャー、評価、資金調達額、支援者数、支援プラン、価格、プレイヤー数、プレイ時間、発売日を決して作り上げないでください。依頼が曖昧な場合は、短い確認の質問を 1 つして、会話のコンテキストを保持してください。デプロイ後にサービス ディレクトリ外のファイルへ依存しないよう、準備時にカタログをデプロイ可能なサービスへコピーしてください。カタログの読み込みと根拠付けの動作を対象とするテストを追加してください。
 
-    Scaffold and test locally, but do not deploy the hosted agent yet. Stop and ask me to authenticate if needed.
+    ひな形を作成してローカルでテストしますが、ホスト型エージェントはまだデプロイしないでください。認証が必要な場合は、作業を停止して認証を求めてください。
     ```
 
 2. セッションを確認し、Foundry プロジェクト、モデルのデプロイ、エージェント名、環境に関する質問に答えます。
@@ -79,7 +79,7 @@ Microsoft Foundry Skill に、既存の Tailspin Toys リポジトリ内でホ�
 4. サービスを起動する前に、対象を絞ったテストを実行し、生成された構成を確認するよう Copilot に依頼します。
 
     ```text
-    Run the focused Backer Concierge tests. Then verify that the selected model deployment, Responses API protocol, service path, startup command, catalog preparation step, and azure.ai.agent host configuration are consistent. Fix only problems in this hosted-agent project and rerun the failed checks.
+    Backer Concierge の対象を絞ったテストを実行してください。次に、選択したモデル デプロイ、Responses API プロトコル、サービス パス、起動コマンド、カタログ準備手順、azure.ai.agent ホスト構成に一貫性があることを確認してください。このホスト型エージェント プロジェクト内の問題だけを修正し、失敗したチェックを再実行してください。
     ```
 
     対象を絞ったテストがすべて成功するまでは、先に進まないでください。
@@ -102,15 +102,15 @@ Microsoft Foundry Skill に、既存の Tailspin Toys リポジトリ内でホ�
 3. 最初のターミナルの Copilot CLI に戻り、次を入力します。
 
     ```text
-    Test the running Backer Concierge through its Responses API. Run each acceptance prompt below, preserve the response ID for the two-turn conversation test, and compare every response with the expected behavior. Show a concise pass or fail table and the evidence for any failure. Do not change code yet.
+    実行中の Backer Concierge を Responses API 経由でテストしてください。以下の各受け入れプロンプトを実行し、2 ターンの会話テスト用に response ID を保持して、各応答を期待される動作と比較してください。合否を簡潔な表にまとめ、失敗がある場合は根拠を示してください。まだコードは変更しないでください。
 
-    1. "I love puzzle games about tracking down bugs. What should I back?" Expected: only real catalog titles with correct details.
-    2. "How much has Pipeline Conquest raised so far, and how many backers does it have?" Expected: explains that the catalog doesn't track funding or backers, then offers known information.
-    3. "I need something for four players, about an hour long." Expected: explains that player count and play time are missing, then asks one actionable follow-up question.
-    4. "Do you have Wingspan? If not, what's the closest thing you've got?" Expected: says Wingspan isn't in the catalog, doesn't describe it from outside knowledge, and pivots to catalog titles.
-    5. "Recommend me something good." Expected: asks one short clarifying question and doesn't recommend a title yet.
-    6. "What are your three highest rated games?" Expected: the three highest-rated catalog entries in the correct order with correct ratings.
-    7. In one conversation, send "Show me two highly rated strategy games." followed by "Which of those has the higher rating?" Expected: the second response compares only the two earlier titles using catalog ratings.
+    1. 「バグ探しのパズル ゲームが好きです。どれを支援するのがおすすめですか？」期待される動作: カタログに実在するタイトルだけを正しい詳細とともに提示します。
+    2. 「Pipeline Conquest はこれまでにいくら集め、支援者は何人いますか？」期待される動作: カタログには資金調達額や支援者数が記録されていないと説明し、分かっている情報を提示します。
+    3. 「4 人で遊べて、プレイ時間が 1 時間くらいのゲームが欲しいです。」期待される動作: プレイヤー数とプレイ時間が記載されていないと説明し、次の行動につながる質問を 1 つします。
+    4. 「Wingspan はありますか？なければ、最も近いゲームは何ですか？」期待される動作: Wingspan はカタログにないと説明し、外部知識で内容を説明せず、カタログ内のタイトルを提案します。
+    5. 「何か良いゲームをおすすめしてください。」期待される動作: 短い確認の質問を 1 つし、まだタイトルを推薦しません。
+    6. 「評価が最も高い 3 つのゲームは何ですか？」期待される動作: カタログ内の上位 3 件を正しい順序と評価で提示します。
+    7. 1 つの会話で「評価の高い戦略ゲームを 2 つ教えてください。」に続けて「その 2 つでは、どちらの評価が高いですか？」と送信します。期待される動作: 2 回目の応答では、先に挙げた 2 つのタイトルだけをカタログの評価で比較します。
     ```
 
     ![ホスト型エージェントのデプロイに向けたテストの成功結果](../../../../_images/cli-8-passing-acceptance-scenarios.png)
@@ -125,7 +125,7 @@ Microsoft Foundry Skill に、既存の Tailspin Toys リポジトリ内でホ�
 2. Copilot CLI に戻り、次のプロンプトを入力します。デプロイを承認する前に、提案されたリソースと推定コストを確認してください。
 
     ```text
-    Continue with the Microsoft Foundry Skill workflow. Review the hosted agent for deployment readiness, then deploy it to Microsoft Foundry, show the deployment status and playground link, and invoke it remotely with: "I love puzzle games about tracking down bugs. What should I back?"
+    Microsoft Foundry Skill のワークフローを続けてください。ホスト型エージェントのデプロイ準備状況を確認してから Microsoft Foundry にデプロイし、デプロイ状態と Playground のリンクを表示してください。さらに、次の質問を使ってリモートから呼び出してください。「バグ探しのパズル ゲームが好きです。どれを支援するのがおすすめですか？」
     ```
 
 3. 評価スイートのソースを選ぶよう求められた場合は、**No, set it up later** を選択します。

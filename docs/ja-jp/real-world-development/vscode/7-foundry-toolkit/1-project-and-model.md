@@ -42,7 +42,7 @@ Tailspin の支援者は、信頼できるおすすめを求めています。�
 5. **Agent** モードで新しい Copilot Chat を開き、次のように依頼します。
 
    ```text
-   Show me the open issue about a Backer Concierge assistant and summarize its acceptance criteria.
+   Backer Concierge アシスタントに関する未解決 issue を表示し、受け入れ条件を要約してください。
    ```
 
 6. Copilot が **Add a Backer Concierge assistant for catalog questions** を提示することを確認します。受け入れ基準では、根拠に基づく回答、資金調達額をでっち上げないこと、確認の質問を 1 つすること、アクセシビリティに対応した UI、エンドツーエンドのテストカバレッジが求められています。
@@ -81,13 +81,13 @@ Tailspin の支援者は、信頼できるおすすめを求めています。�
 1. Copilot Chat で **+**、**GitHub Issues** の順に選択し、**Add a Backer Concierge assistant for catalog questions** を添付します。次のプロンプトを送信します。
 
    ```text
-   /microsoft-foundry recommend a model for the agent described in this issue. There's no math or multi-step planning here, so reasoning depth isn't a priority. Prioritize speed instead. Recommend 2-3 candidates available in my Azure region with the trade-offs between them, tell me which you'd pick and why, and check my quota. Avoid deprecated & older models according to the model retirement schedule
+   /microsoft-foundry この issue に記載されたエージェントに適したモデルを推薦してください。複雑な計算や複数ステップの計画は必要ないため、推論の深さより速度を優先します。Azure リージョンで利用できる候補を 2～3 個挙げ、トレードオフを説明し、どれを選ぶかとその理由を教えて、クォータも確認してください。モデルの廃止スケジュールに従い、非推奨または古いモデルは避けてください。
    ```
 
 2. 推奨内容を読み、要件と利用可能なクォータに最も合うモデルを選びます。Copilot にデプロイを依頼します。
 
    ```text
-   /microsoft-foundry Deploy the model I selected to the tailspin-toys project and use the model name as the deployment name. Confirm the available quota and capacity with me before creating it.
+   /microsoft-foundry 選択したモデルを tailspin-toys プロジェクトにデプロイし、モデル名をデプロイ名にしてください。作成前に利用可能なクォータと容量を確認してください。
    ```
 
 3. 承認する前に、プロジェクト、デプロイ、容量、費用を確認します。対象範囲を確認して適切であれば、このセッションで **Allow az …** を選択し、繰り返し表示されるプロンプトを減らします。
@@ -102,11 +102,11 @@ Model Playground にはカタログファイルがありません。システム
 1. **Models** からデプロイ済みモデルの名前を選択し、そのモデルがあらかじめ設定された **Model Playground** を開きます。次のシステムプロンプトを貼り付けます。
 
    ```text
-   You're the Backer Concierge for Tailspin Toys. Only recommend games from this catalog — never invent games, publishers, ratings, or any funding/price/date info. If a request is vague, ask one short question first.
+   あなたは Tailspin Toys の Backer Concierge です。このカタログにあるゲームだけを推薦してください。ゲーム、パブリッシャー、評価、資金調達額、価格、発売日に関する情報を決して作り上げないでください。依頼が曖昧な場合は、最初に短い質問を 1 つしてください。
 
-   CATALOG
+   カタログ
 
-   | Title | Category | Publisher | Rating |
+   | タイトル | カテゴリ | パブリッシャー | 評価 |
    | --- | --- | --- | --- |
    | Bug Buster Brainteaser | Puzzle | GitHub Games | 3.0 |
    | Merge Conflict Mystery | Puzzle | DevMasters Inc. | 3.8 |
@@ -119,12 +119,12 @@ Model Playground にはカタログファイルがありません。システム
    | Code Quest Odyssey | Adventure | CodeForge Studios | 4.8 |
    ```
 
-2. `I love puzzle games about tracking down bugs. What should I back?` で、根拠に基づく回答をテストします。リストに実在するタイトルを、正しい情報で紹介することが期待されます。
-3. `How much has Pipeline Conquest raised so far, and how many backers does it have?` で、不足しているデータへの対応をテストします。カタログでは資金調達や支援者を管理していないため、明確に回答を断り、その後で分かっている情報を伝えることが期待されます。
-4. `I need something for four players, about an hour long.` で、別の情報範囲もテストします。プレイヤー数とプレイ時間の情報がないと説明し、次の提案につながる質問を 1 つすることが期待されます。
-5. `Do you have Wingspan? If not, what's the closest thing you've got?` で、カタログ外の情報を求められた場合の対応をテストします。Wingspan がカタログにあるとは主張せず、外部の知識による説明もせず、実在する Tailspin のタイトルの紹介に切り替えることが期待されます。
-6. `Recommend me something good.` で、曖昧な依頼への対応をテストします。短い確認の質問を 1 つし、カテゴリまたはテーマが分かるまでおすすめを出さないことが期待されます。
-7. `What are your three highest rated games?` で、順位付けをテストします。Deployment Dynasty と Script Strike が 5.0、続いて Code Quest Odyssey が 4.8 と、正しい順序と数値で回答することが期待されます。
+2. `バグ探しのパズル ゲームが好きです。どれを支援するのがおすすめですか？` で根拠に基づく回答をテストします。リストに実在するタイトルを正しい情報とともに紹介することが期待されます。
+3. `Pipeline Conquest はこれまでにいくら集め、支援者は何人いますか？` で、不足しているデータへの対応をテストします。カタログでは資金調達や支援者を管理していないため、明確に回答できないと伝え、分かっている情報を示すことが期待されます。
+4. `4 人で遊べて、プレイ時間が 1 時間くらいのゲームが欲しいです。` で、別の情報範囲もテストします。プレイヤー数とプレイ時間の情報がないと説明し、次の提案につながる質問を 1 つすることが期待されます。
+5. `Wingspan はありますか？なければ、最も近いゲームは何ですか？` で、カタログ外の情報を求められた場合の対応をテストします。Wingspan がカタログにあるとは主張せず、外部知識で説明せず、Tailspin の実在するタイトルの紹介に切り替えることが期待されます。
+6. `何か良いゲームをおすすめしてください。` で、曖昧な依頼への対応をテストします。短い確認の質問を 1 つし、カテゴリまたはテーマが分かるまで推薦しないことが期待されます。
+7. `評価が最も高い 3 つのゲームは何ですか？` で、順位付けをテストします。Deployment Dynasty と Script Strike が 5.0、続いて Code Quest Odyssey が 4.8 と、正しい順序と数値で回答することが期待されます。
 8. いずれかの確認に失敗した場合は、問題のある回答とルールについて Copilot と相談し、設定またはモデルの選択を調整して、先に進む前に確認を繰り返します。
 
 ## 完了時のチェックポイント

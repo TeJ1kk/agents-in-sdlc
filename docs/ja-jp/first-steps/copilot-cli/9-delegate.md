@@ -22,7 +22,7 @@ lastUpdated: 2026-10-05
 `/delegate` を実行し、次のタスクを渡します。
 
 ```plaintext
-Delegate this: add a shareable mission report to the space quiz. At the end of a run, generate a compact summary card with the score, a rank title based on the percentage, and the slowest question. Add a Copy result button that puts a short plain-text version on the clipboard. Keep it in the single index.html with no dependencies, keep it keyboard accessible, and report back with what changed.
+次の作業を委任してください。宇宙クイズに共有可能なミッション レポートを追加します。プレイ終了時に、スコア、正解率に基づくランク名、最も時間がかかった問題を含むコンパクトな要約カードを生成してください。短いプレーン テキスト版をクリップボードにコピーする「結果をコピー」ボタンを追加してください。依存関係を追加せず、単一の `index.html` に実装し、キーボードで操作できるようにしてください。変更内容を報告してください。
 ```
 
 1. 委任したタスクの実行中も、メインのセッションで作業を続けます。
